@@ -1,7 +1,7 @@
 {
   "type": "daily_current",
   "month": "2026-11",
-  "updatedAt": "2026-11-29T07:31:11.659Z",
+  "updatedAt": "2026-11-30T08:29:09.990Z",
   "days": [
     {
       "date": "2026-11-01",
@@ -692,6 +692,31 @@
       },
       "cityStats": {
         "Sulaymaniyah": 4
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "generatedAt": "2026-11-30T08:29:09.990Z",
+      "source": "kv",
+      "totalVisits": 6,
+      "totalClicks": 64,
+      "totalTextarea": 67,
+      "clicks": {
+        "سڕینەوەی دەق": 1,
+        "سڕینەوەی بۆشایی": 7,
+        "AI Studio 1": 5,
+        "گۆڕین بۆ یونیکۆد": 21,
+        "کەتکردن": 8,
+        "گۆڕین بۆ عەلی کەی": 14,
+        "پاشەکەوت Word": 8
+      },
+      "deviceStats": {
+        "mobile": 0,
+        "desktop": 6,
+        "tablet": 0
+      },
+      "cityStats": {
+        "Sulaymaniyah": 6
       }
     }
   ]

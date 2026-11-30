@@ -1214,13 +1214,26 @@ function forceSiteReload() {
     .catch(function(){ showToast('⚠️ هەڵەیەک ڕوویدا', true); });
 }
 
+var textsDay = null;
+var textsRequestId = 0;
+var textsDeleting = false;
 function loadTextsTab() {
     var el = document.getElementById("textareaList");
     if (!el) return;
     el.innerHTML = '<div class="no-data"><i class="fas fa-spinner fa-spin"></i> چاوەڕێ بکە...</div>';
-    adminFetch("/track?full=1", { headers: authHeaders() })
-        .then(function(r){ return r.json(); })
+    var requestId = ++textsRequestId;
+    textsDay = null;
+    var deleteButton = document.getElementById("deleteDayTextsBtn");
+    if (deleteButton) deleteButton.disabled = true;
+    return adminFetch("/track?full=1", { headers: authHeaders(), cache: "no-store" })
+        .then(function(r){ if (!r.ok) throw new Error("load_failed"); return r.json(); })
         .then(function(data) {
+            if (requestId !== textsRequestId || textsDeleting) return;
+            if (typeof data.textsDay !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(data.textsDay)) throw new Error("invalid_day");
+            textsDay = data.textsDay;
+            var dayLabel = document.getElementById("textsDayLabel");
+            if (dayLabel) dayLabel.textContent = "(" + textsDay + " UTC)";
+            if (deleteButton) deleteButton.disabled = false;
             var txItems = (data.textareaToday || []).map(function(s) {
                 var methodMap = { 'paste':'پەیستکراوە','Ctrl+V':'Ctrl+V پەیستکراوە','Ctrl+X':'Ctrl+X کەتکرا','کەتکردن':'کەتکرا','Word':'هێنانی Word','WordExport':'پاشەکەوتکردن بە Word' };
                 return { time: s.time, label: methodMap[s.method] || s.method || 'پەیستکراوە', length: s.length, text: s.text };
@@ -1246,8 +1259,36 @@ function loadTextsTab() {
             }).join("");
         })
         .catch(function(){
+            if (requestId !== textsRequestId || textsDeleting) return;
+            textsDay = null;
+            if (deleteButton) deleteButton.disabled = true;
             el.innerHTML = '<div class="no-data"><i class="fas fa-exclamation-circle"></i> هەڵە لە بارکردن</div>';
         });
+}
+
+async function deleteDayTexts() {
+    if (textsDeleting || !textsDay || !adminSessionActive) return;
+    var day = textsDay;
+    if (!confirm("دڵنیایت لە سڕینەوەی هەموو تێکستەکانی " + day + " (UTC)؟ دەقەکان و کۆپییەکانی snapshot و preview دەسڕێنەوە. ئەم کارە ناگەڕێتەوە.")) return;
+    textsDeleting = true;
+    ++textsRequestId;
+    var button = document.getElementById("deleteDayTextsBtn");
+    if (button) button.disabled = true;
+    try {
+        var response = await adminFetch("/track", {
+            method: "POST", headers: authHeaders(),
+            body: JSON.stringify({ type: "texts_clear", day: day })
+        });
+        var result = await response.json();
+        if (!response.ok || result.success !== true || result.day !== day) throw new Error("delete_failed");
+        _currentSnaps = [];
+        showToast("✅ تێکستەکانی " + day + " سڕانەوە");
+    } catch (error) {
+        showToast("⚠️ سڕینەوە تەواو نەبوو؛ تکایە دووبارە هەوڵ بدەرەوە.", true);
+    } finally {
+        textsDeleting = false;
+        if (adminSessionActive) await loadTextsTab();
+    }
 }
 
 function deleteAllSnaps() {
@@ -2214,4 +2255,5 @@ function saveAppShots() {
     })
     .catch(function() { showToast("هەڵە لە پەیوەندی", true); });
 }
+
 

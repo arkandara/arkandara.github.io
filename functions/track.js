@@ -142,6 +142,12 @@ function validateBody(body, type) {
     if (type === "click") textField(body, "label", 120, true);
     if (type === "textarea") textField(body, "method", 80);
     if (type === "preview") textField(body, "time", 40);
+    if (type === "texts_clear") {
+        if (typeof body.day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(body.day) ||
+            !Number.isFinite(Date.parse(body.day + "T00:00:00Z")) ||
+            new Date(body.day + "T00:00:00Z").toISOString().slice(0, 10) !== body.day ||
+            body.day > isoDate(new Date())) throw invalid("invalid_day");
+    }
     if (type === "visit") {
         for (const field of ["city", "country", "region", "district", "zip", "isp", "ip", "device", "referrer", "timezone"]) textField(body, field, field === "referrer" ? 512 : 160);
         for (const [field, max] of [["lat", 90], ["lon", 180]]) {
@@ -262,10 +268,10 @@ export async function onRequestGet(context) {
                 .sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0))
                 .slice(0, 200);
 
-            const snapshotRaw = await env.DAILY_STATS.get("snapshots:" + isoDate(new Date()));
+            const snapshotRaw = await env.DAILY_STATS.get("snapshots:" + today);
             snapshots         = safeJson(snapshotRaw, []);
 
-            const txRaw   = await env.DAILY_STATS.get("textarea:" + isoDate(new Date()));
+            const txRaw   = await env.DAILY_STATS.get("textarea:" + today);
             textareaToday = safeJson(txRaw, []);
         }
 
@@ -279,7 +285,7 @@ export async function onRequestGet(context) {
         }
         const dailyAtomic={date:day,visits:visitCount,textarea:textareaCount,clicks:dailyClicks};
         const forceReload = await env.STATS_DB.get("meta:force_reload");
-        return ok({ clicks, totalVisits, totalTextarea, recentSessions, snapshots, textareaToday, archiveList, preview, settings, kvUsage, forceReload, dailyAtomic }, CORS);
+        return ok({ textsDay: today, clicks, totalVisits, totalTextarea, recentSessions, snapshots, textareaToday, archiveList, preview, settings, kvUsage, forceReload, dailyAtomic }, CORS);
 
     } catch (err) {
         return err500(err, CORS);
@@ -321,7 +327,7 @@ export async function onRequestPost(context) {
             }
         }
 
-        const knownTypes = [...publicTypes, "settings", "app_screenshots_set", "news_snapshot", "snapshots_replace", "force_reload", "daily_clear", "admin_pass_set"];
+        const knownTypes = [...publicTypes, "settings", "app_screenshots_set", "news_snapshot", "snapshots_replace", "texts_clear", "force_reload", "daily_clear", "admin_pass_set"];
         if (!knownTypes.includes(type)) return bad("جۆری نادروست", CORS);
         validateBody(body, type);
         if (type === "admin_pass_verify") {
@@ -502,6 +508,17 @@ export async function onRequestPost(context) {
             return ok({ success: true, snapshotId: snapId }, CORS);
         }
 
+        // Admin-only removal of text payloads for the explicitly displayed UTC day.
+        // Keep analytics counters, visits, and archives intact. Retrying is safe
+        // if a KV delete fails partway through. New events can arrive afterwards.
+        if (type === "texts_clear") {
+            for (const key of ["textarea:" + body.day, "snapshots:" + body.day,
+                "daily:" + body.day + ":preview:latest"]) {
+                await env.DAILY_STATS.delete(key);
+            }
+            return ok({ success: true, day: body.day }, CORS);
+        }
+
         // ---- snapshots_replace (ئەدمین تەنها) ----
         if (type === "snapshots_replace") {
             const snaps = body.snaps || [];
@@ -568,3 +585,4 @@ function err500(e, cors) {
         status, headers: { ...cors, ...(e.retryAfter ? { "Retry-After": String(e.retryAfter) } : {}) }
     });
 }
+

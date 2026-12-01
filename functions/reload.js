@@ -10,6 +10,22 @@ export async function onRequestGet(context) {
     const origin = request.headers.get("Origin") || ALLOWED_ORIGIN;
     const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
 
+    // Short checks preserve versions across hidden tabs and network reconnects.
+    if (new URL(request.url).searchParams.get("check") === "1") {
+        try {
+            const version = await env.STATS_DB.get("meta:force_reload");
+            return new Response(JSON.stringify({ version: version || null }), {
+                headers: { "Content-Type": "application/json", "Cache-Control": "no-store",
+                    "Access-Control-Allow-Origin": allowed, "Vary": "Origin" }
+            });
+        } catch (_) {
+            return new Response(JSON.stringify({ error: "reload_unavailable" }), {
+                status: 503, headers: { "Content-Type": "application/json",
+                    "Cache-Control": "no-store", "Access-Control-Allow-Origin": allowed }
+            });
+        }
+    }
+
     const { readable, writable } = new TransformStream();
     const writer = writable.getWriter();
     const encoder = new TextEncoder();

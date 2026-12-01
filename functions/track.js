@@ -529,7 +529,7 @@ export async function onRequestPost(context) {
 
         // ---- force_reload (ئەدمین تەنها) ----
         if (type === "force_reload") {
-            await env.STATS_DB.put("meta:force_reload", new Date().toISOString(), { expirationTtl: 86400 });
+            await env.STATS_DB.put("meta:force_reload", new Date().toISOString());
             return ok({ success: true }, CORS);
         }
 

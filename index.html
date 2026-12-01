@@ -23631,59 +23631,50 @@ function akStartSession() {
         });
 }
 
-// ---- Reload: maintain SSE only while the page is visible ----
+// ---- Reload: short checks, including when a hidden tab becomes visible ----
 (function akWatchReload() {
-    if (typeof EventSource === 'undefined') return;
-    var es = null;
-    var retryTimer = null;
-    var retryDelay = 5000;
-    var stopped = false;
-
-    function disconnect() {
-        if (retryTimer !== null) {
-            clearTimeout(retryTimer);
-            retryTimer = null;
-        }
-        if (es) {
-            es.close();
-            es = null;
+    var loadedAt = performance.timeOrigin || Date.now();
+    var timer = null, busy = false, stopped = false, reloading = false;
+    var delay = 60000;
+    function schedule() {
+        clearTimeout(timer);
+        if (!stopped && !document.hidden && !reloading)
+            timer = setTimeout(check, delay);
+    }
+    async function check() {
+        if (stopped || document.hidden || busy || reloading) return;
+        clearTimeout(timer);
+        busy = true;
+        try {
+            var response = await fetch('/reload?check=1', { cache: 'no-store' });
+            if (!response.ok) throw new Error('reload check failed');
+            var data = await response.json();
+            var issued = Date.parse(data.flag);
+            delay = 60000;
+            if (Number.isFinite(issued) && issued > loadedAt) {
+                reloading = true;
+                window.location.reload();
+            }
+        } catch (e) {
+            delay = Math.min(delay * 2, 300000);
+        } finally {
+            busy = false;
+            schedule();
         }
     }
-
-    function connect() {
-        if (stopped || document.hidden || es) return;
-        var stream = new EventSource('/reload');
-        es = stream;
-        stream.onopen = function() { retryDelay = 5000; };
-        stream.onmessage = function(event) {
-            if (event.data === 'reload') window.location.reload();
-        };
-        stream.onerror = function() {
-            if (es !== stream) return;
-            disconnect();
-            if (stopped || document.hidden) return;
-            var wait = retryDelay;
-            retryDelay = Math.min(retryDelay * 2, 60000);
-            retryTimer = setTimeout(function() {
-                retryTimer = null;
-                connect();
-            }, wait);
-        };
-    }
-
     document.addEventListener('visibilitychange', function() {
-        if (document.hidden) disconnect();
-        else connect();
+        if (document.hidden) clearTimeout(timer);
+        else check();
     });
     window.addEventListener('pagehide', function() {
         stopped = true;
-        disconnect();
+        clearTimeout(timer);
     });
     window.addEventListener('pageshow', function() {
         stopped = false;
-        connect();
+        check();
     });
-    connect();
+    check();
 })();
 
 function akSendVisit(device, city, country, region, zip, isp, lat, lon, ip) {

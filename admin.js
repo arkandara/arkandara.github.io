@@ -1200,18 +1200,26 @@ function renderSnapshots(snaps) {
 }
 
 
-function forceSiteReload() {
-    adminFetch('/track', {
-        method: 'POST',
-        headers: authHeaders(),
-        body: JSON.stringify({ type: 'force_reload' })
-    })
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-        if (d.success) showToast('✅ سایتەکە لە هەموو شوێنێک لە ٣٠ چرکەدا ریفرێش دەبێتەوە');
-        else showToast('⚠️ هەڵەیەک ڕوویدا', true);
-    })
-    .catch(function(){ showToast('⚠️ هەڵەیەک ڕوویدا', true); });
+var siteReloadPending = false;
+async function forceSiteReload() {
+    if (siteReloadPending) return;
+    siteReloadPending = true;
+    var button = document.querySelector('button[onclick="forceSiteReload()"]');
+    if (button) button.disabled = true;
+    try {
+        var response = await adminFetch('/track', {
+            method: 'POST', headers: authHeaders(),
+            body: JSON.stringify({ type: 'force_reload' })
+        });
+        var data = await response.json();
+        if (!response.ok || data.success !== true) throw new Error('reload_failed');
+        showToast('✅ داواکاریی ڕیفرێش نێردرا؛ پەڕە چالاکەکان وەریدەگرن، ئەوانی تر کاتێک دەگەڕێنەوە.');
+    } catch (_) {
+        showToast('⚠️ داواکاریی ڕیفرێش نەنێردرا؛ دووبارە هەوڵ بدەرەوە.', true);
+    } finally {
+        siteReloadPending = false;
+        if (button) button.disabled = false;
+    }
 }
 
 var textsDay = null;

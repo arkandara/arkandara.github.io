@@ -10,6 +10,14 @@ export async function onRequestGet(context) {
     const origin = request.headers.get("Origin") || ALLOWED_ORIGIN;
     const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
 
+    // Short requests avoid keeping a Worker alive for each visible tab.
+    if (new URL(request.url).searchParams.get("check") === "1") {
+        const flag = await env.STATS_DB.get("meta:force_reload");
+        return new Response(JSON.stringify({ flag: flag || null }), {
+            headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Access-Control-Allow-Origin": allowed }
+        });
+    }
+
     const { readable, writable } = new TransformStream();
     const writer = writable.getWriter();
     const encoder = new TextEncoder();

@@ -1208,7 +1208,7 @@ function forceSiteReload() {
     })
     .then(function(r){ return r.json(); })
     .then(function(d){
-        if (d.success) showToast('✅ سایتەکە لە هەموو شوێنێک لە ٣٠ چرکەدا ریفرێش دەبێتەوە');
+        if (d.success) showToast('✅ فرمانی ریفرێش نێردرا؛ تابە چالاکەکان لە پشکنینی داهاتوودا (نزیکەی ٦٠ چرکە) و تابە ناچالاکەکان کاتی گەڕانەوە نوێ دەبنەوە');
         else showToast('⚠️ هەڵەیەک ڕوویدا', true);
     })
     .catch(function(){ showToast('⚠️ هەڵەیەک ڕوویدا', true); });

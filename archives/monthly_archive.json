@@ -394,6 +394,47 @@
         "دەربارە": 48,
         "تێکستی ناو وێنه": 6
       }
+    },
+    {
+      "month": "2026-11",
+      "generatedAt": "2026-12-01T16:35:02.451Z",
+      "totalVisits": 252,
+      "totalClicks": 2781,
+      "monthsCount": 30,
+      "expectedDays": 30,
+      "missingDays": 0,
+      "complete": true,
+      "deviceStats": {
+        "mobile": 6,
+        "desktop": 147,
+        "tablet": 0
+      },
+      "cityStats": {
+        "Sulaymaniyah": 149,
+        "San Jose": 1,
+        "San Francisco": 1,
+        "Washington": 2
+      },
+      "clicks": {
+        "گۆڕین بۆ یونیکۆد": 904,
+        "گۆڕین بۆ عەلی کەی": 578,
+        "پاشەکەوت Word": 449,
+        "کەتکردن": 214,
+        "AI Studio": 36,
+        "سڕینەوەی بۆشایی": 118,
+        "Gemini": 19,
+        "سڕینەوەی دەق": 156,
+        "گەڕان و گۆڕین": 40,
+        "دۆزینەوە": 13,
+        "هێنانی Word": 122,
+        "گۆڕینی هەموو": 18,
+        "ChatGPT": 8,
+        "AI Studio 1": 82,
+        "داگرتنی ڤیدیۆ": 6,
+        "تێکستی ناو وێنه": 3,
+        "دەربارە": 7,
+        "تەما": 8
+      }
     }
   ]
 }

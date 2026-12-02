@@ -164,11 +164,10 @@ jobs:
               console.log(`✅ مانگانە: ${monthLabel} (${monthDays.length} رۆژ، ${mData.totalVisits} سەردان) → monthly_archive.json`);
 
               }
-              // Retain current month plus the last three completed months.
-              // Prune only dates whose month has a confirmed summary.
-              const cutoff = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-3,1)).toISOString().slice(0,7);
+              // Remove every daily record as soon as its monthly summary is safely present.
+              // Keep current/unarchived months; monthly_archive.json retains the aggregated totals.
               const completed = new Set(archive.months.map(m => m.month));
-              const retained = days.filter(d => !(d.date && d.date.slice(0,7)<cutoff && completed.has(d.date.slice(0,7))));
+              const retained = days.filter(d => !(d.date && completed.has(d.date.slice(0,7))));
               if (retained.length !== days.length) {
                 current.days = retained;
                 current.updatedAt = now.toISOString();

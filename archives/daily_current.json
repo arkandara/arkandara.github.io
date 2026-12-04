@@ -1,7 +1,7 @@
 {
   "type": "daily_current",
   "month": "2026-12",
-  "updatedAt": "2026-12-02T21:39:12.428Z",
+  "updatedAt": "2026-12-04T01:07:49.864Z",
   "days": [
     {
       "date": "2026-12-01",
@@ -30,6 +30,29 @@
       "cityStats": {
         "Sulaymaniyah": 12,
         "Dihok": 2
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "generatedAt": "2026-12-04T01:07:49.864Z",
+      "source": "kv",
+      "totalVisits": 7,
+      "totalClicks": 22,
+      "totalTextarea": 20,
+      "clicks": {
+        "سڕینەوەی دەق": 1,
+        "گۆڕین بۆ یونیکۆد": 12,
+        "کەتکردن": 6,
+        "AI Studio 1": 2,
+        "گۆڕین بۆ عەلی کەی": 1
+      },
+      "deviceStats": {
+        "mobile": 3,
+        "desktop": 4,
+        "tablet": 0
+      },
+      "cityStats": {
+        "Sulaymaniyah": 7
       }
     }
   ]

@@ -35,7 +35,13 @@
       "inLanguage": "ku",
       "author": {
         "@type": "Person",
-        "name": "Arkan Dara"
+        "@id": "https://arkandara.pages.dev/#arkan-dara",
+        "name": "Arkan Dara",
+        "alternateName": ["ئەرکان دارا", "ئەركان دارا"],
+        "url": "https://arkandara.pages.dev/",
+        "sameAs": ["https://web.facebook.com/arkanndara"],
+        "description": "Arkan Dara (ئەرکان دارا) is the creator and developer of the Kurdish Journalist Platform, a web-based collection of digital tools supporting Kurdish-language writing and journalism.",
+        "knowsAbout": ["Kurdish-language digital tools", "Unicode and Ali K font conversion", "Kurdish text editing", "OCR", "web application development"]
       },
       "applicationCategory": "ProductivityApplication",
       "operatingSystem": "Web",
@@ -21496,22 +21502,14 @@ textarea {
                 <strong style="color: #1a1a1a; font-size: 0.95em;">2026</strong>
             </div>
 
-            <!-- دوگمەی پەیوەندی -->
-            <a href="https://web.facebook.com/arkanndara" target="_blank" style="
-                display: flex; align-items: center; justify-content: center; gap: 9px;
-                background: linear-gradient(135deg, #1877F2, #1565c0);
-                color: #fff; text-decoration: none;
-                padding: 12px 16px; border-radius: 13px;
-                font-weight: 700; font-size: 0.92em;
-                transition: all 0.25s ease;
-                box-shadow: 0 4px 14px rgba(24,119,242,0.25);
-                margin-top: 2px;
-            "
-            onmouseover="this.style.background='linear-gradient(135deg,#166fe5,#0d47a1)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(24,119,242,0.3)';"
-            onmouseout="this.style.background='linear-gradient(135deg,#1877F2,#1565c0)'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 14px rgba(24,119,242,0.25)';">
-                <i class="fab fa-facebook-f" style="font-size:14px;"></i>
-                پەیوەندیکردن لە فەیسبووک
-            </a>
+            <!-- پەیوەندی فەیسبووک + کردنەوەی ژیاننامە -->
+            <div style="display:flex; flex-direction:row; direction:rtl; align-items:stretch; gap:9px; margin-top:2px;">
+                <a href="https://web.facebook.com/arkanndara" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#1877F2,#1565c0);color:#fff;text-decoration:none;padding:12px 16px;border-radius:13px;font-weight:700;font-size:.92em;transition:all .25s ease;box-shadow:0 4px 14px rgba(24,119,242,.25);">
+                    <i class="fab fa-facebook-f" style="font-size:14px;"></i>
+                    پەیوەندیکردن لە فەیسبووک
+                </a>
+                <button type="button" onclick="toggleArkanBio()" aria-label="خوێندنەوەی ژیاننامەی ئەرکان دارا" title="ژیاننامەی ئەرکان دارا" style="flex:0 0 48px;width:48px;min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid #c8e6c9;border-radius:13px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);color:#1b5e20;font-size:25px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(46,125,50,.13);">+</button>
+            </div>        </a>
         </div>
     </div>
 </div>
@@ -21519,6 +21517,41 @@ textarea {
 
 
 
+
+<!-- ژیاننامەی ئەرکان دارا: ناوەڕۆکی دیار و زانیارییە ساختەییەکان بۆ ناساندن -->
+<div id="arkanBioModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="arkanBioTitle" style="z-index:3200;overflow-y:auto;">
+  <div class="modal-content" style="width:600px!important;max-width:92%!important;max-height:90vh!important;overflow-y:auto!important;padding:0!important;border-radius:20px!important;margin:5vh auto!important;background:#fff!important;border:1px solid #dcebdc!important;">
+    <div style="height:4px;background:linear-gradient(90deg,#1b5e20,#81c784,#4caf50,#81c784,#1b5e20);background-size:200% 100%;animation:shimmer 3s linear infinite;"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:17px 20px 14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:38px;height:38px;border-radius:11px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;"><i class="fas fa-user" style="color:#2e7d32;font-size:17px;"></i></div>
+        <div><h2 id="arkanBioTitle" tabindex="-1" style="font-size:1.05em;font-weight:800;color:#1b5e20;margin:0;">ژیاننامەی ئەرکان دارا</h2><div style="font-size:.76em;color:#777;margin-top:3px;">Arkan Dara · Biography</div></div>
+      </div>
+      <button type="button" onclick="toggleArkanBio()" aria-label="داخستن" style="width:34px;height:34px;border:0;border-radius:50%;background:#f2f4f2;color:#666;cursor:pointer;font-size:17px;">×</button>
+    </div>
+    <div style="height:1px;background:linear-gradient(90deg,transparent,#dce5dc,transparent);margin:0 18px;"></div>
+    <article id="arkanDaraBiography" itemscope itemtype="https://schema.org/Person" style="padding:18px 20px 22px;direction:rtl;text-align:right;line-height:2;color:#333;">
+      <meta itemprop="name" content="Arkan Dara">
+      <meta itemprop="alternateName" content="ئەرکان دارا">
+      <meta itemprop="url" content="https://arkandara.pages.dev/">
+      <link itemprop="sameAs" href="https://web.facebook.com/arkanndara">
+      <h3 style="font-size:1em;color:#1b5e20;margin:0 0 9px;">ئەرکان دارا (Arkan Dara)</h3>
+      <p itemprop="description" style="margin:0 0 12px;">ئەرکان دارا (Arkan Dara) گەشەپێدەر و دروستکەری «سەکۆی ڕۆژنامەنووس»ە؛ پڕۆژەیەکی دیجیتاڵییە کە ئامانجی ئاسانکردنی کارەکانی نووسین و ڕۆژنامەنووسی بە زمانی کوردییە.</p>
+      <p style="margin:0 0 12px;">لە چوارچێوەی ئەم پڕۆژەیەدا، ئامرازەکانی گۆڕینی فۆنتی عەلی کەی و یونیکۆد، ڕێکخستنی ڕێنووس و خاڵبەندی، خوێندنەوەی دەقی ناو وێنە بە تەکنەلۆژیای OCR، بینینی مانشێتی هەواڵ و هەناردەکردنی دەق بۆ فایلی Word پێشکەش دەکرێن.</p>
+      <p style="margin:0 0 12px;">کار و پەرەپێدانی ئەم جۆرە ئامرازانە بەشێکە لە هەوڵی بەکارهێنانی تەکنەلۆژیا بۆ پشتگیریکردنی ناوەڕۆکی دیجیتاڵی و خزمەتکردنی بەکارهێنەرانی زمانی کوردی.</p>
+      <p style="margin:0;color:#555;"><strong>ناوی ناسراو:</strong> Arkan Dara · ئەرکان دارا</p>
+      <a itemprop="sameAs" href="https://web.facebook.com/arkanndara" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:9px 14px;border-radius:10px;background:#1877F2;color:#fff;text-decoration:none;font-weight:700;font-size:.9em;"><i class="fab fa-facebook-f"></i> پەڕەی فەیسبووک</a>
+    </article>
+  </div>
+</div>
+<style>
+#arkanBioModal .modal-content{box-shadow:0 20px 48px rgba(0,0,0,.2)!important;}
+.dark-mode #arkanBioModal .modal-content{background:#1e1e1e!important;border-color:#333!important;}
+.dark-mode #arkanDaraBiography{color:#ddd!important;}
+.dark-mode #arkanDaraBiography h3,.dark-mode #arkanBioTitle{color:#81c784!important;}
+.dark-mode #arkanDaraBiography p{color:#ccc!important;}
+.dark-mode #arkanBioModal .modal-content button{background:#2c2c2c!important;color:#bbb!important;}
+</style>
 
 <style>
 .dark-mode #moreAppsModal .modal-content { background: #1e1e1e !important; box-shadow: 0 24px 50px rgba(0,0,0,0.45) !important; }
@@ -22008,6 +22041,13 @@ function toggleAbout() {
     if(modal) modal.style.display = (modal.style.display === "block") ? "none" : "block";
 }
 
+// کردنەوە و داخستنی ژیاننامەی ئەرکان دارا
+function toggleArkanBio() {
+    const modal = document.getElementById("arkanBioModal");
+    if (!modal) return;
+    modal.style.display = (modal.style.display === "block") ? "none" : "block";
+}
+
 // کردنەوە و داخستنی پەنجەرەی داگرتنی ڤیدیۆ
 function toggleDlModal() {
     const m = document.getElementById("dlModal");
@@ -22421,8 +22461,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.onclick = e => {
         const aboutModal = document.getElementById('aboutModal');
         const dlModal    = document.getElementById('dlModal');
+        const arkanBioModal = document.getElementById('arkanBioModal');
         if (e.target == aboutModal) aboutModal.style.display = 'none';
         if (e.target == dlModal)    dlModal.style.display    = 'none';
+        if (e.target == arkanBioModal) arkanBioModal.style.display = 'none';
     };
 
     // بارکردنی دەقی پاشکەوتکراو

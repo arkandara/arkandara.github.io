@@ -1,7 +1,7 @@
 {
   "type": "daily_current",
   "month": "2026-12",
-  "updatedAt": "2026-12-10T14:31:43.472Z",
+  "updatedAt": "2026-12-11T15:12:35.939Z",
   "days": [
     {
       "date": "2026-12-01",
@@ -256,6 +256,34 @@
         "Sulaymaniyah": 6,
         "نەناسراو": 1,
         "Dihok": 1
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "generatedAt": "2026-12-11T15:12:35.939Z",
+      "source": "kv",
+      "totalVisits": 16,
+      "totalClicks": 42,
+      "totalTextarea": 198,
+      "clicks": {
+        "سڕینەوەی دەق": 1,
+        "سڕینەوەی بۆشایی": 6,
+        "گۆڕین بۆ یونیکۆد": 12,
+        "کەتکردن": 11,
+        "AI Studio 1": 5,
+        "گەڕان و گۆڕین": 2,
+        "گۆڕینی هەموو": 1,
+        "AI Studio": 1,
+        "گۆڕین بۆ عەلی کەی": 3
+      },
+      "deviceStats": {
+        "mobile": 11,
+        "desktop": 5,
+        "tablet": 0
+      },
+      "cityStats": {
+        "San Jose": 11,
+        "Sulaymaniyah": 5
       }
     }
   ]

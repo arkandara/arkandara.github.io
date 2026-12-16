@@ -1,7 +1,7 @@
 {
   "type": "daily_current",
   "month": "2026-12",
-  "updatedAt": "2026-12-15T19:34:53.660Z",
+  "updatedAt": "2026-12-16T11:46:18.469Z",
   "days": [
     {
       "date": "2026-12-01",
@@ -395,6 +395,34 @@
       "cityStats": {
         "Sulaymaniyah": 13,
         "San Jose": 1
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "generatedAt": "2026-12-16T11:46:18.469Z",
+      "source": "kv",
+      "totalVisits": 7,
+      "totalClicks": 156,
+      "totalTextarea": 267,
+      "clicks": {
+        "هێنانی Word": 17,
+        "گۆڕین بۆ عەلی کەی": 36,
+        "گۆڕین بۆ یونیکۆد": 42,
+        "سڕینەوەی دەق": 4,
+        "سڕینەوەی بۆشایی": 16,
+        "AI Studio 1": 7,
+        "کەتکردن": 9,
+        "پاشەکەوت Word": 21,
+        "تەما": 2,
+        "دەربارە": 2
+      },
+      "deviceStats": {
+        "mobile": 0,
+        "desktop": 7,
+        "tablet": 0
+      },
+      "cityStats": {
+        "Sulaymaniyah": 7
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "type": "daily_current",
   "month": "2026-12",
-  "updatedAt": "2026-12-18T05:27:44.806Z",
+  "updatedAt": "2026-12-19T05:17:20.867Z",
   "days": [
     {
       "date": "2026-12-01",
@@ -474,6 +474,23 @@
       },
       "cityStats": {
         "Sulaymaniyah": 6
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "generatedAt": "2026-12-19T05:17:20.867Z",
+      "source": "kv",
+      "totalVisits": 1,
+      "totalClicks": 0,
+      "totalTextarea": 0,
+      "clicks": {},
+      "deviceStats": {
+        "mobile": 0,
+        "desktop": 1,
+        "tablet": 0
+      },
+      "cityStats": {
+        "Groningen": 1
       }
     }
   ]
